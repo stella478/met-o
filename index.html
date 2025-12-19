@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="wrapper">
+            
+            
+            <div class="header">
+                <h1 id="day">FRIDAY</h1>
+                <p id="date">10 Septembre 2025</p>
+            </div>
+            
+            <!-- Container météo : affiche la température et la localisation -->
+            <div class="weather-container">
+                <p class="temperature">
+                    <span id="temperature">00</span>
+                    °C
+                </p>
+                
+                <div class="weather-description">            
+                    <p class="city">Yaounde</p>
+                    <p class="country">Centre, Cameroun</p>
+                </div>
+            </div>
+        </div>
+
+       
+        <!-- onsubmit appelle la fonction handleFormSubmit définie dans script.js -->
+        <form onsubmit="handleFormSubmit(event)">
+            <div>
+                <label for="city-input" class="hidden">City Name</label>
+                
+                <!-- Champ de recherche pour saisir le nom de la ville -->
+                <!-- type="search" : affiche une icône de recherche sur certains navigateurs -->
+                <!-- name="q" : nom utilisé pour récupérer la valeur avec FormData -->
+                <!-- required : rend le champ obligatoire avant soumission -->
+                <input type="search" name="q" id="city-input" placeholder="Nom de la ville" required>
+                
+                <!-- Champ caché contenant la clé d'API WeatherAPI -->
+                <!-- IMPORTANT : En production, ne jamais exposer la clé API côté client -->
+                <input type="hidden" name="key" value="dd90e727226c4792b7e180241250912">
+            </div>
+            
+            <div>
+                
+                <button type="submit" class="btn-submit">Soumettre</button>
+            </div>
+        </form>
+
+    </div>
+    
+    <script src="./script.js"></script>
+</body>
+
+</html>
